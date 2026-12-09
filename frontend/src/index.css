@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", "DM Sans", sans-serif;
+
+  --color-background: #0b0b0f;
+  --color-surface: #15151b;
+  --color-secondary: #202027;
+  --color-input: #16161c;
+  --color-chip: #19191f;
+
+  --color-accent: #f15b42;
+  --color-accent-hover: #ff7056;
+  --color-accent-soft: #ff927c;
+
+  --color-muted: #a5a5ad;
+  --color-subtle: #777784;
+  --color-eyebrow: #bbbcc6;
+  --color-success: #76b891;
+  --color-error: #ed6464;
+  --color-danger: #ba3737;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0b0b0f;
+  --surface: #15151b;
+  --secondary: #202027;
+  --accent: #f15b42;
+  --muted: #a5a5ad;
+  --border: rgba(255, 255, 255, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+
+body#chalchitra-page-body {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25), inset 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+::selection {
+  background-color: rgba(241, 91, 66, 0.38);
+  color: #ffffff;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #bbbcc6;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #f15b42;
+  flex-shrink: 0;
+}
+
+.font-display-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+}
