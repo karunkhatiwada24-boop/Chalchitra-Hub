@@ -20,7 +20,7 @@ export default function Login() {
   const [infoMessage, setInfoMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const redirectTo = location.state?.from?.pathname || "/";
+  const redirectTo = location.state?.from?.pathname || "/dashboard";
 
   function handleChange(e) {
     const { name, value } = e.target;

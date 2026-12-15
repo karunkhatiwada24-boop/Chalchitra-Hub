@@ -81,6 +81,9 @@ export default function Navbar() {
 
           {user ? (
             <div className="flex items-center gap-3">
+              <Link to="/dashboard" className="text-[13px] font-medium text-muted hover:text-white">
+                Dashboard
+              </Link>
               <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-surface py-1 pr-3 pl-1">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#394340] text-xs font-semibold text-[#D2DCD5]">
                   {initials || "CH"}
@@ -141,15 +144,20 @@ export default function Navbar() {
 
             <div className="mt-3 flex flex-col gap-2 border-t border-white/[0.07] pt-3">
               {user ? (
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    logout();
-                    setOpen(false);
-                  }}
-                >
-                  Log out ({firstName})
-                </Button>
+                <>
+                  <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-[8px] px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface hover:text-white">
+                    Dashboard
+                  </Link>
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      logout();
+                      setOpen(false);
+                    }}
+                  >
+                    Log out ({firstName})
+                  </Button>
+                </>
               ) : (
                 <>
                   <Button

@@ -5,6 +5,7 @@ import authRoutes from "./routes/authRoutes.js";
 import { logger } from "./middleware/logger.js";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import watchlistRoutes from "./routes/watchlistRoutes.js";
 import { protect, authorize } from "./middleware/authMiddleware.js";
 
 export function createApp() {
@@ -33,6 +34,7 @@ export function createApp() {
   });
 
   app.use("/api/auth", authRoutes);
+  app.use("/api/watchlist", watchlistRoutes);
 
   app.get("/api/protected-check", protect, (req, res) => {
     res.json({ userId: req.userId, role: req.userRole });
