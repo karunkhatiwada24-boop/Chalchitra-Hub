@@ -13,9 +13,10 @@ export async function createUsersTable() {
       created_at TIMESTAMP NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_picture TEXT");
 }
 
-const PUBLIC_COLUMNS = "id, name, email, role, terms_accepted, created_at";
+const PUBLIC_COLUMNS = "id, name, email, role, terms_accepted, created_at, profile_picture";
 
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
@@ -30,12 +31,20 @@ export async function findById(id) {
   return result.rows[0];
 }
 
-export async function createUser(name, email, passwordHash, termsAccepted = true) {
+export async function createUser(name, email, passwordHash, termsAccepted = true, profilePicture = null) {
   const result = await pool.query(
-    `INSERT INTO users (name, email, password_hash, terms_accepted)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO users (name, email, password_hash, terms_accepted, profile_picture)
+     VALUES ($1, $2, $3, $4, $5)
      RETURNING ${PUBLIC_COLUMNS}`,
-    [name, email, passwordHash, termsAccepted],
+    [name, email, passwordHash, termsAccepted, profilePicture],
+  );
+  return result.rows[0];
+}
+
+export async function updatePicture(id, picture) {
+  const result = await pool.query(
+    `UPDATE users SET profile_picture = $2 WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id, picture],
   );
   return result.rows[0];
 }

@@ -5,6 +5,8 @@ import authRoutes from "./routes/authRoutes.js";
 import { logger } from "./middleware/logger.js";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
+import filmRoutes from "./routes/filmRoutes.js";
 import watchlistRoutes from "./routes/watchlistRoutes.js";
 import { protect, authorize } from "./middleware/authMiddleware.js";
 
@@ -17,7 +19,7 @@ export function createApp() {
       credentials: true,
     }),
   );
-  app.use(express.json());
+  app.use(express.json({ limit: "3mb" }));
   app.use(cookieParser());
   app.use(logger);
 
@@ -35,6 +37,8 @@ export function createApp() {
 
   app.use("/api/auth", authRoutes);
   app.use("/api/watchlist", watchlistRoutes);
+  app.use("/api/films", filmRoutes);
+  app.use("/api/reviews", reviewRoutes);
 
   app.get("/api/protected-check", protect, (req, res) => {
     res.json({ userId: req.userId, role: req.userRole });

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import ImagePicker from "../components/ui/ImagePicker";
 import AuthCard from "../components/auth/AuthCard";
 import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
@@ -19,6 +20,7 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     termsAccepted: false,
+    profilePicture: "",
   });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
@@ -50,6 +52,7 @@ export default function Register() {
         email: form.email.trim(),
         password: form.password,
         termsAccepted: form.termsAccepted,
+        profilePicture: form.profilePicture,
       });
       navigate("/login", { state: { registered: true } });
     } catch (error) {
@@ -121,6 +124,9 @@ export default function Register() {
           onChange={handleChange}
           error={errors.confirmPassword}
         />
+
+        <ImagePicker label="Profile picture" required value={form.profilePicture} onChange={(profilePicture) => setForm((prev) => ({ ...prev, profilePicture }))} />
+        {errors.profilePicture && <p className="text-xs text-error">{errors.profilePicture}</p>}
 
         <div className="flex flex-col gap-1.5 pt-1">
           <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-muted">

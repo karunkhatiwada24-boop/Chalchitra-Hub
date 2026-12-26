@@ -31,7 +31,14 @@ export default function Watchlist() {
     }
   }, [user.role]);
 
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    let active = true;
+    const request = user.role === "admin" ? getAllWatchlistItems() : getWatchlist();
+    request.then((data) => { if (active) setItems(data.items); })
+      .catch((err) => { if (active) setError(err.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [user.role]);
 
   function startEdit(item) {
     setEditing(item.id);

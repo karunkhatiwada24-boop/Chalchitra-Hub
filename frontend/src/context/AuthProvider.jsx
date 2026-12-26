@@ -28,13 +28,17 @@ export default function AuthProvider({ children }) {
     return registerUser(details);
   }
 
+  function updateUser(nextUser) {
+    setUser(nextUser);
+  }
+
   async function logout() {
     await logoutUser();
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

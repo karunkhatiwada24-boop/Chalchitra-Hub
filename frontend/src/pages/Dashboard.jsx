@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { CalendarDays, Mail, ShieldCheck, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import Button from "../components/ui/Button";
@@ -38,12 +39,16 @@ export default function Dashboard() {
           Your Chalchitra Hub profile is ready. Here are the details associated with your account.
         </p>
 
-        <Card className="mt-10 p-0">
+        <div className="mt-8 flex items-center gap-4">
+          {user.profile_picture && <img src={user.profile_picture} alt="Your profile" className="h-20 w-20 rounded-full border border-white/15 object-cover" />}
+          <Button as={Link} to="/profile" variant="secondary">Edit profile picture</Button>
+        </div>
+        <Card className="mt-6 p-0">
           <dl className="divide-y divide-white/[0.07]">
-            {details.map(({ label, value, Icon }) => (
+            {details.map(({ label, value, Icon: DetailIcon }) => (
               <div key={label} className="flex flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
                 <dt className="flex items-center gap-3 text-sm text-muted">
-                  <Icon size={17} className="text-accent" aria-hidden="true" />
+                  {createElement(DetailIcon, { size: 17, className: "text-accent", "aria-hidden": true })}
                   {label}
                 </dt>
                 <dd className="text-sm font-medium text-white sm:text-right">{value}</dd>

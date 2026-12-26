@@ -1,3 +1,5 @@
+import { isImageData } from "./imageData.js";
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateRegister(body) {
@@ -30,6 +32,8 @@ export function validateRegister(body) {
   if (termsAccepted !== true) {
     return "You must accept the Terms & Conditions";
   }
+
+  if (!isImageData(body.profilePicture)) return "A PNG, JPEG or WebP profile picture is required";
 
   return null;
 }

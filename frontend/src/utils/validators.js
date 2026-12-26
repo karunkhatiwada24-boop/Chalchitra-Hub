@@ -22,6 +22,7 @@ export function validateRegister({
   password,
   confirmPassword,
   termsAccepted,
+  profilePicture,
 }) {
   const errors = {};
 
@@ -44,6 +45,8 @@ export function validateRegister({
   if (confirmPassword !== password) {
     errors.confirmPassword = "Passwords do not match";
   }
+
+  if (!profilePicture) errors.profilePicture = "Please select a profile picture";
 
   if (!termsAccepted) {
     errors.termsAccepted = "Please agree to the Terms & Conditions to continue";

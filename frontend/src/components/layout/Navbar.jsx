@@ -8,6 +8,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 const navLinks = [
   { label: "Home", to: "/" },
+  { label: "Catalog", to: "/catalog" },
   { label: "Featured", to: "/#featured" },
   { label: "Moods", to: "/#moods" },
   { label: "Reviews", to: "/#reviews" },
@@ -45,7 +46,7 @@ export default function Navbar() {
           <BrandLogo iconSize={26} textClass="text-[19px]" />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-7 xl:flex" aria-label="Main navigation">
           {navLinks.map((item) => {
             const active = isLinkActive(item.to);
             const Component = item.to.startsWith("/#") ? "a" : NavLink;
@@ -70,7 +71,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 xl:flex">
           <a
             href="/#featured"
             aria-label="Browse featured movies"
@@ -81,6 +82,8 @@ export default function Navbar() {
 
           {user ? (
             <div className="flex items-center gap-3">
+              {user.role === "admin" && <Link to="/studio" className="text-[13px] text-muted hover:text-white">Studio</Link>}
+              <Link to="/profile" className="text-[13px] text-muted hover:text-white">Profile</Link>
               <Link to="/dashboard" className="text-[13px] font-medium text-muted hover:text-white">
                 Dashboard
               </Link>
@@ -112,7 +115,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-white/10 bg-surface text-white md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-white/10 bg-surface text-white xl:hidden"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -122,7 +125,7 @@ export default function Navbar() {
       </Container>
 
       {open && (
-        <div className="border-t border-white/[0.07] bg-background md:hidden">
+        <div className="border-t border-white/[0.07] bg-background xl:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {navLinks.map((item) => {
               const Component = item.to.startsWith("/#") ? "a" : Link;
@@ -145,6 +148,8 @@ export default function Navbar() {
             <div className="mt-3 flex flex-col gap-2 border-t border-white/[0.07] pt-3">
               {user ? (
                 <>
+                  {user.role === "admin" && <Link to="/studio" onClick={() => setOpen(false)} className="px-3 py-2 text-sm text-muted">Studio</Link>}
+                  <Link to="/profile" onClick={() => setOpen(false)} className="px-3 py-2 text-sm text-muted">Profile</Link>
                   <Link to="/dashboard" onClick={() => setOpen(false)} className="rounded-[8px] px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface hover:text-white">
                     Dashboard
                   </Link>

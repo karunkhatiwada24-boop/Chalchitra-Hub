@@ -1,3 +1,4 @@
+import { isImageData } from "../utils/imageData.js";
 import bcrypt from "bcryptjs";
 import { AppError } from "../utils/AppError.js";
 import {
@@ -6,7 +7,7 @@ import {
   cookieOptions,
   clearCookieOptions,
 } from "../utils/token.js";
-import { createUser, findByEmail, findById } from "../models/userModel.js";
+import { createUser, findByEmail, findById, updatePicture } from "../models/userModel.js";
 
 export async function register(req, res) {
   const name = req.body.name.trim();
@@ -18,7 +19,7 @@ export async function register(req, res) {
   }
 
   const passwordHash = await bcrypt.hash(req.body.password, 10);
-  const user = await createUser(name, email, passwordHash, req.body.termsAccepted);
+  const user = await createUser(name, email, passwordHash, req.body.termsAccepted, req.body.profilePicture);
 
   res.status(201).json({
     message: "Registered successfully",
@@ -48,6 +49,8 @@ export async function login(req, res) {
       name: user.name,
       email: user.email,
       role: user.role,
+      profile_picture: user.profile_picture,
+      created_at: user.created_at,
     },
   });
 }
@@ -63,4 +66,11 @@ export async function me(req, res) {
 export function logout(req, res) {
   res.clearCookie(COOKIE_NAME, clearCookieOptions);
   res.json({ message: "Logged out successfully" });
+}
+
+export async function setPicture(req, res) {
+  if (!isImageData(req.body?.profilePicture)) throw new AppError("Choose a PNG, JPEG or WebP image up to 2 MB", 400);
+  const user = await updatePicture(req.userId, req.body.profilePicture);
+  if (!user) throw new AppError("User not found", 404);
+  res.json({ user });
 }

@@ -1,6 +1,6 @@
 # Chalchitra Hub
 
-Chalchitra Hub is a movie discovery app with account registration, login, and a personal movie watchlist.
+Chalchitra Hub is a movie discovery app with member profiles, a film catalog, audience reviews, and personal watchlists.
 
 ## Run locally
 
@@ -25,6 +25,35 @@ Requirements: Node.js, npm, and PostgreSQL.
    ```
 
 The frontend runs at `http://127.0.0.1:3000`; the API runs at `http://127.0.0.1:8000`.
+
+## Sprint 5 features
+
+- Members upload a profile picture when registering. Existing members without a picture are sent to the profile page after login. Admin pictures are optional.
+- The catalog lets visitors search films, read audience reviews, and save films to their watchlist when signed in.
+- Members can create, read, edit, and delete their own reviews. Admins can edit and delete reviews across the catalog.
+- The admin studio provides film creation, listing, editing, deletion, and poster uploads.
+- Responsive catalog, review, profile, and studio pages use an original screening-room illustration.
+- Uploaded images are stored in PostgreSQL as data URLs. PNG, JPEG, and WebP files up to 2 MB are supported.
+
+### API and Postman
+
+Import `postman/Chalchitra-Sprint-5.postman_collection.json` into Postman. Start the API with PostgreSQL available, set the collection's `adminEmail` and `adminPassword` to an existing admin account, and run the requests in order with the cookie jar enabled. The collection creates a test member and removes its temporary film, review, and watchlist item. The test member remains in the database.
+
+| Resource | Methods and paths |
+| --- | --- |
+| Account | POST /api/auth/register, POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me, PATCH /api/auth/picture |
+| Watchlist | GET /api/watchlist, POST /api/watchlist, PATCH /api/watchlist/:id, DELETE /api/watchlist/:id, GET /api/watchlist/admin/all |
+| Films | GET /api/films, POST /api/films, PUT /api/films/:id, DELETE /api/films/:id |
+| Reviews | GET /api/reviews/film/:filmId, POST /api/reviews/film/:filmId, PUT /api/reviews/:id, DELETE /api/reviews/:id |
+| Service | GET /, GET /api/health |
+
+Film writes require an admin account. Film deletion also removes its reviews. Review creation allows one review per member per film.
+
+### Sprint submission
+
+- GitHub repository: https://github.com/karunkhatiwada24-boop/Chalchitra-Hub
+- Local sprint board: [Sprint 5 board](docs/sprint-5-board.md)
+- Video Drive link: add the Sprint 5 recording link after uploading it and granting the required editor access in Drive. The existing Google Drive Link file contains an earlier link whose contents and permissions have not been verified.
 
 ## Sprint 4 features
 
