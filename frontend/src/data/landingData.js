@@ -106,7 +106,6 @@ export const MOODS = [
   {
     id: "happy",
     name: "Happy",
-    emoji: "😊",
     subtitle: "A little more sunshine",
     color: "#C99C45",
     gradient: "linear-gradient(145deg, rgba(201, 156, 69, 0.2), rgba(21, 21, 27, 0.9))",
@@ -114,7 +113,6 @@ export const MOODS = [
   {
     id: "emotional",
     name: "Emotional",
-    emoji: "😢",
     subtitle: "Feel every moment",
     color: "#728FC2",
     gradient: "linear-gradient(145deg, rgba(114, 143, 194, 0.2), rgba(21, 21, 27, 0.9))",
@@ -122,7 +120,6 @@ export const MOODS = [
   {
     id: "romantic",
     name: "Romantic",
-    emoji: "❤️",
     subtitle: "For the butterflies",
     color: "#D6758A",
     gradient: "linear-gradient(145deg, rgba(214, 117, 138, 0.2), rgba(21, 21, 27, 0.9))",
@@ -130,7 +127,6 @@ export const MOODS = [
   {
     id: "scary",
     name: "Scary",
-    emoji: "😱",
     subtitle: "Keep the lights on",
     color: "#9479B4",
     gradient: "linear-gradient(145deg, rgba(148, 121, 180, 0.2), rgba(21, 21, 27, 0.9))",
@@ -138,7 +134,6 @@ export const MOODS = [
   {
     id: "excited",
     name: "Excited",
-    emoji: "🔥",
     subtitle: "Get your heart racing",
     color: "#D77645",
     gradient: "linear-gradient(145deg, rgba(215, 118, 69, 0.2), rgba(21, 21, 27, 0.9))",
@@ -146,7 +141,6 @@ export const MOODS = [
   {
     id: "thoughtful",
     name: "Thoughtful",
-    emoji: "🧠",
     subtitle: "Something to ponder",
     color: "#7FA795",
     gradient: "linear-gradient(145deg, rgba(127, 167, 149, 0.2), rgba(21, 21, 27, 0.9))",
@@ -154,7 +148,6 @@ export const MOODS = [
   {
     id: "mind-blowing",
     name: "Mind-Blowing",
-    emoji: "🤯",
     subtitle: "Expect the unexpected",
     color: "#8E8BC7",
     gradient: "linear-gradient(145deg, rgba(142, 139, 199, 0.2), rgba(21, 21, 27, 0.9))",
@@ -162,7 +155,6 @@ export const MOODS = [
   {
     id: "relaxing",
     name: "Relaxing",
-    emoji: "😌",
     subtitle: "Sit back. Breathe out.",
     color: "#76A9AE",
     gradient: "linear-gradient(145deg, rgba(118, 169, 174, 0.2), rgba(21, 21, 27, 0.9))",

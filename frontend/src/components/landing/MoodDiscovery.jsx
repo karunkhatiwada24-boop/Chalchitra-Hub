@@ -1,8 +1,19 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Smile, CloudRain, Heart, Ghost, Flame, Brain, Sparkles, Wind } from "lucide-react";
 import { Link } from "react-router-dom";
 import Container from "../layout/Container";
 import { MOODS } from "../../data/landingData";
+
+const moodIcons = {
+  happy: Smile,
+  emotional: CloudRain,
+  romantic: Heart,
+  scary: Ghost,
+  excited: Flame,
+  thoughtful: Brain,
+  "mind-blowing": Sparkles,
+  relaxing: Wind,
+};
 
 export default function MoodDiscovery() {
   const [selectedMood, setSelectedMood] = useState(null);
@@ -24,6 +35,7 @@ export default function MoodDiscovery() {
           <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {MOODS.map((mood) => {
               const isSelected = selectedMood === mood.id;
+              const MoodIcon = moodIcons[mood.id];
               return (
                 <button
                   key={mood.id}
@@ -38,9 +50,12 @@ export default function MoodDiscovery() {
                       : "border-white/[0.06] hover:border-white/20"
                   }`}
                 >
-                  <span className="text-2xl" role="img" aria-label={mood.name}>
-                    {mood.emoji}
-                  </span>
+                  <MoodIcon
+                    size={28}
+                    strokeWidth={1.8}
+                    color={mood.color}
+                    aria-hidden="true"
+                  />
                   <span className="mt-3 text-[13px] font-semibold text-white">
                     {mood.name}
                   </span>
