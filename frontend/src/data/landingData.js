@@ -224,7 +224,7 @@ export const AUDIENCE_REVIEWS = [
     rating: 5,
     quote:
       "Some movies stay with you long after the credits. This is one of them. Beautifully written and emotionally powerful.",
-    moodEmoji: "😢",
+    moodId: "emotional",
     moodLabel: "Emotional",
   },
   {
@@ -236,7 +236,7 @@ export const AUDIENCE_REVIEWS = [
     rating: 5,
     quote:
       "A dream within a dream, and a story that gets better every time. Nolan at his absolute best.",
-    moodEmoji: "🤯",
+    moodId: "mind-blowing",
     moodLabel: "Mind-Blowing",
   },
   {
@@ -248,7 +248,7 @@ export const AUDIENCE_REVIEWS = [
     rating: 5,
     quote:
       "That final scene. That is all. An electrifying reminder of what great cinema can make you feel.",
-    moodEmoji: "🔥",
+    moodId: "excited",
     moodLabel: "Excited",
   },
 ];

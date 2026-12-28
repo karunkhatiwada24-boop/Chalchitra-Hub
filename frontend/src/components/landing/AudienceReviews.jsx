@@ -2,6 +2,7 @@ import { ArrowRight, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import Container from "../layout/Container";
 import Card from "../ui/Card";
+import MoodImage from "../ui/MoodImage";
 import { AUDIENCE_REVIEWS } from "../../data/landingData";
 
 export default function AudienceReviews() {
@@ -65,7 +66,7 @@ export default function AudienceReviews() {
 
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-chip px-3 py-1 text-[11px] font-medium text-white/85">
-                  <span>{review.moodEmoji}</span>
+                  <MoodImage mood={review.moodId} size={14} />
                   {review.moodLabel}
                 </span>
               </div>
