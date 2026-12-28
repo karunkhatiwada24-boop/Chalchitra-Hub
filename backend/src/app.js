@@ -7,6 +7,7 @@ import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import filmRoutes from "./routes/filmRoutes.js";
+import discoveryRoutes from "./routes/discoveryRoutes.js";
 import watchlistRoutes from "./routes/watchlistRoutes.js";
 import { protect, authorize } from "./middleware/authMiddleware.js";
 
@@ -38,6 +39,7 @@ export function createApp() {
   app.use("/api/auth", authRoutes);
   app.use("/api/watchlist", watchlistRoutes);
   app.use("/api/films", filmRoutes);
+  app.use("/api/discovery", discoveryRoutes);
   app.use("/api/reviews", reviewRoutes);
 
   app.get("/api/protected-check", protect, (req, res) => {

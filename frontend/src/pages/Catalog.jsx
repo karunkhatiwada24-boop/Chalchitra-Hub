@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { BookmarkPlus, Film } from "lucide-react";
 import { getFilms } from "../api/films";
 import { createWatchlistItem } from "../api/watchlist";
@@ -7,8 +7,27 @@ import { useAuth } from "../hooks/useAuth";
 import Container from "../components/layout/Container";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
+import DiscoveryMovies from "../components/DiscoveryMovies";
 
 export default function Catalog() {
+  const [params] = useSearchParams();
+  const discovery = params.get("source") === "tmdb";
+  return <>
+    <div className="pt-8"><Container>
+      <nav aria-label="Catalog source" className="flex gap-3">
+        <Button as={Link} to="/catalog" variant={discovery ? "secondary" : undefined}>Community catalog</Button>
+        <Button as={Link} to="/catalog?source=tmdb" variant={discovery ? undefined : "secondary"}>Discover movies</Button>
+      </nav>
+    </Container></div>
+    {discovery ? <section className="py-8 sm:py-12"><Container>
+      <p className="eyebrow">TMDB discovery</p>
+      <h1 className="mt-3 font-display text-5xl font-bold sm:text-7xl">Discover movies</h1>
+      <DiscoveryMovies />
+    </Container></section> : <CommunityCatalog />}
+  </>;
+}
+
+function CommunityCatalog() {
   const { user } = useAuth();
   const [films, setFilms] = useState([]);
   const [query, setQuery] = useState("");

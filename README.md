@@ -44,6 +44,7 @@ Import `postman/Chalchitra-Sprint-5.postman_collection.json` into Postman. Start
 | Account | POST /api/auth/register, POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me, PATCH /api/auth/picture |
 | Watchlist | GET /api/watchlist, POST /api/watchlist, PATCH /api/watchlist/:id, DELETE /api/watchlist/:id, GET /api/watchlist/admin/all |
 | Films | GET /api/films, POST /api/films, PUT /api/films/:id, DELETE /api/films/:id |
+| TMDB discovery | GET /api/discovery/movies |
 | Reviews | GET /api/reviews/film/:filmId, POST /api/reviews/film/:filmId, PUT /api/reviews/:id, DELETE /api/reviews/:id |
 | Service | GET /, GET /api/health |
 
@@ -72,6 +73,18 @@ UPDATE users SET role = 'admin' WHERE email = 'admin@example.com';
 ```
 
 Log out and log in again after changing a role so the session token reflects it. Admins can open `/watchlist` to see the full collection; `/api/watchlist/admin/all` is protected by the API's admin role check.
+
+## TMDB movie discovery
+
+1. Create a TMDB account and request an API read access token from [TMDB API settings](https://www.themoviedb.org/settings/api).
+2. Set `TMDB_READ_ACCESS_TOKEN` in your local `backend/.env` and restart the backend.
+3. Open **Film catalog → Discover movies**, or choose a mood on the home page.
+
+Discovery supports title search, popular and top-rated movies, mood filters, and pagination. Mood filters use TMDB genres as a starting point, so results are approximate. Signed-in members can save discovered movies to their watchlist. Community reviews remain available for films published in the local catalog.
+
+The discovery endpoint is `GET /api/discovery/movies` with optional `query`, `mood`, `sort` (`popular` or `top-rated`), and `page` parameters. Title search takes precedence over mood and sort.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. See the [TMDB documentation](https://developer.themoviedb.org/docs/getting-started).
 
 ## Project structure
 

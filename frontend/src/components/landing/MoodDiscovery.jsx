@@ -74,11 +74,11 @@ export default function MoodDiscovery() {
                 <span className="font-semibold text-white">
                   {MOODS.find((m) => m.id === selectedMood)?.name}
                 </span>{" "}
-                — create an account to save personalized recommendations.
+                — explore movies for this mood.
               </p>
             )}
             <Link
-              to="/register"
+              to={selectedMood ? "/catalog?source=tmdb&mood=" + selectedMood : "/catalog?source=tmdb"}
               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/90 transition-colors hover:text-accent"
             >
               Explore by Mood
