@@ -72,11 +72,13 @@ function DiscoveryResults({ query, mood, sort, page, onChange }) {
       <p className="py-12 text-muted">No movies to display.</p> :
       <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {result.movies.map((movie) => <article key={movie.id} className="overflow-hidden rounded-xl border border-white/10 bg-surface">
+          <Link to={"/movies/" + movie.id} aria-label={"View details for " + movie.title}>
           {movie.poster ? <img src={movie.poster} alt={"Poster for " + movie.title} loading="lazy" className="aspect-[3/4] w-full object-cover" /> :
             <div className="flex aspect-[3/4] items-center justify-center bg-input"><Film className="text-muted" /></div>}
+          </Link>
           <div className="p-5">
             <p className="text-xs text-accent">{movie.year || "Year unknown"} · {movie.rating ? movie.rating.toFixed(1) + "/10" : "Unrated"}</p>
-            <h2 className="mt-2 font-display text-3xl font-bold">{movie.title}</h2>
+            <h2 className="mt-2 font-display text-3xl font-bold"><Link to={"/movies/" + movie.id} className="hover:text-accent">{movie.title}</Link></h2>
             <p className="mt-2 text-xs text-muted">{movie.genre}</p>
             <p className="mt-2 text-sm leading-6 text-muted">{movie.synopsis || "No synopsis available."}</p>
             {user ? <Button variant="secondary" onClick={() => bookmark(movie)} className="mt-4"><BookmarkPlus size={16} /> Watchlist</Button> :

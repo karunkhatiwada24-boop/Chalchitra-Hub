@@ -26,6 +26,30 @@ export function mapMovie(movie) {
   };
 }
 
+export async function getMovieDetails(id, fetcher = fetch) {
+  if (!Number.isSafeInteger(id) || id < 1) throw new AppError("Invalid movie ID", 400);
+  const token = process.env.TMDB_READ_ACCESS_TOKEN;
+  if (!token) throw new AppError("TMDB is not configured.", 503);
+  let response;
+  try {
+    response = await fetcher("https://api.themoviedb.org/3/movie/" + id, {
+      headers: { Authorization: "Bearer " + token, accept: "application/json" },
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch {
+    throw new AppError("Unable to load movie details. Please try again.", 502);
+  }
+  if (response.status === 404) throw new AppError("Movie not found", 404);
+  if (!response.ok) throw new AppError("Unable to load movie details. Please try again.", 502);
+  const movie = await response.json();
+  return {
+    ...mapMovie({ ...movie, genre_ids: (movie.genres || []).map((genre) => genre.id) }),
+    genre: (movie.genres || []).map((genre) => genre.name).join(", "),
+    backdrop: movie.backdrop_path ? "https://image.tmdb.org/t/p/w1280" + movie.backdrop_path : null,
+    runtime: movie.runtime || null,
+  };
+}
+
 export async function discoverMovies({ query = "", mood = "", sort = "popular", page = 1 } = {}, fetcher = fetch) {
   const token = process.env.TMDB_READ_ACCESS_TOKEN;
   if (!token) throw new AppError("TMDB is not configured. Add the read access token to the backend environment.", 503);

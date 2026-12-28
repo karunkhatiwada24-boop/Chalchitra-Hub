@@ -60,9 +60,11 @@ function CommunityCatalog() {
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {visible.map((film) => <article key={film.id} className="overflow-hidden rounded-xl border border-white/10 bg-surface">
-              <img src={film.poster} alt={`Poster for ${film.title}`} className="aspect-[3/4] w-full object-cover" />
+              <Link to={`/catalog/${film.id}`} aria-label={`View ${film.title} details`}>
+                <img src={film.poster} alt={`Poster for ${film.title}`} className="aspect-[3/4] w-full object-cover" />
+              </Link>
               <div className="p-5"><p className="text-xs uppercase tracking-widest text-accent">{film.genre} Â· {film.year}</p>
-                <h2 className="mt-2 font-display text-3xl font-bold">{film.title}</h2>
+                <h2 className="mt-2 font-display text-3xl font-bold"><Link to={`/catalog/${film.id}`}>{film.title}</Link></h2>
                 <p className="mt-2 text-sm leading-6 text-muted">{film.synopsis}</p>
                 <Button as={Link} to={`/catalog/${film.id}`} variant="secondary" className="mt-4 mr-2">Reviews</Button>
                 {user ? <Button variant="secondary" onClick={() => bookmark(film)} className="mt-4"><BookmarkPlus size={16} /> Watchlist</Button> : <Button as={Link} to="/login" variant="secondary" className="mt-4">Log in to save</Button>}

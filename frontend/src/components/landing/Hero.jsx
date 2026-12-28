@@ -4,6 +4,7 @@ import { ArrowRight, Check, Play, Plus, Star } from "lucide-react";
 import Container from "../layout/Container";
 import Button from "../ui/Button";
 import { HERO_SLIDES } from "../../data/landingData";
+import { getMovieId, getMovieImages } from "../../data/movieImages";
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -11,6 +12,7 @@ export default function Hero() {
   const [trailerOpen, setTrailerOpen] = useState(false);
 
   const slide = HERO_SLIDES[activeIndex];
+  const { backdrop } = getMovieImages(slide.title);
   const isSaved = savedIds.includes(slide.id);
 
   function toggleWatchlist() {
@@ -27,6 +29,13 @@ export default function Hero() {
       className="relative min-h-[540px] overflow-hidden border-b border-white/[0.07] sm:min-h-[570px]"
       style={{ backgroundImage: slide.gradient }}
     >
+      {backdrop && <img
+        key={backdrop}
+        src={backdrop}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />}
       {/* Atmospheric cinema grid / light overlays */}
       <div
         aria-hidden="true"
@@ -36,20 +45,6 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40"
       />
-
-      {/* Subtle film-frame decoration on the right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-14 right-[8%] hidden h-[360px] w-[260px] rounded-[14px] border border-white/10 bg-white/[0.02] p-5 backdrop-blur-xs lg:flex lg:flex-col lg:justify-between"
-      >
-        <span className="text-[10px] font-semibold tracking-[2px] text-white/45 uppercase">
-          Spotlight Reel
-        </span>
-        <div className="space-y-2">
-          <p className="font-display-hero text-4xl text-white/25">{slide.title}</p>
-          <p className="text-xs text-white/50">{slide.moodTagline}</p>
-        </div>
-      </div>
 
       <Container className="relative flex min-h-[540px] flex-col justify-between py-12 sm:min-h-[570px] sm:py-16">
         <div className="max-w-xl pt-4">
@@ -96,13 +91,13 @@ export default function Hero() {
           </div>
 
           <div className="mt-4">
-            <a
-              href="#featured"
+            <Link
+              to={"/movies/" + getMovieId(slide.title)}
               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-white"
             >
               Explore the movie
               <ArrowRight size={14} />
-            </a>
+            </Link>
           </div>
         </div>
 

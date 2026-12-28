@@ -14,6 +14,7 @@ import Catalog from "./pages/Catalog";
 import Studio from "./pages/Studio";
 import Profile from "./pages/Profile";
 import FilmReviews from "./pages/FilmReviews";
+import MovieDetails from "./pages/MovieDetails";
 import { api } from "./api/client";
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/catalog/:id" element={<FilmReviews />} />
+        <Route path="/movies/:id" element={<MovieDetails />} />
         <Route path="/catalog" element={<Catalog />} />
         <Route path="/terms" element={<TermsAndConditions />} />
         <Route element={<ProtectedRoute />}>

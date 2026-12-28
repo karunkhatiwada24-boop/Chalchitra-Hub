@@ -18,7 +18,7 @@ export default function PopularMovies() {
             </p>
           </div>
           <Link
-            to="/register"
+            to="/catalog?source=tmdb"
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted transition-colors hover:text-white"
           >
             See what&apos;s popular
